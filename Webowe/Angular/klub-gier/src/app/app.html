@@ -4,9 +4,30 @@
 <main>
   <div id="panelLewy">
     <h2>Dodaj grę</h2>
-    <label for="tytul">
+    <label for="tytul">Tytuł</label>
+    <input type="text" id="tytul" [(ngModel)]="tytulInput">
+    <label for="graczeOd">Gracze od</label>
+    <input type="number" id="graczeOd" min="1" placeholder="2" [(ngModel)]="graczeOd">
+    <label for="graczeDo">Gracze do</label>
+    <input type="number" id="graczeDo" min="1" placeholder="4" [(ngModel)]="graczeDo">
+    <label for="okladka">Okładka</label>
+    <select [(ngModel)]="wybranaOkladka">
+      @for (okladka of dostepneOkladki; track $index) {
+        <option>{{okladka}}</option>
+      }
+    </select>
+    <img [src]="wybranaOkladka" width="150px" alt="Podglad Okladki">
+    <button type="button" (click)="dodajGre()">Dodaj grę</button>
+    @if (!czyPoprawne) {
+      <p id="warning">Uzupełnij poprawnie dane gry</p>
+    }
+    
   </div>
   <div id="panelPrawy">
+    <p>Liczba gier w katalogu: {{liczbaGier}}</p>
+    @for (gra of gry; track $index) {
+      <app-karta [gra]="gra"></app-karta>
+    }
     
   </div>
 </main>>

@@ -8,3 +8,18 @@ footer{
     color: white;
     text-align: center;
 }
+#panelLewy{
+    width: 30%;
+    background-color: #f1f5f9;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+#panelPrawy{
+    width: 70%;
+    grid-column: 3;
+}
+main{
+    display: flex;
+    flex-direction: row;
+}
