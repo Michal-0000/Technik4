@@ -1,0 +1,37 @@
+header{
+    background-color: #1e293b;
+    color:white;
+    padding: 16px;
+}
+footer{
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+}
+#panelLewy{
+    width: 30%;
+    background-color: #f1f5f9;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+#panelPrawy{
+    padding: 10px;
+    width: 70%;
+    grid-column: 3;
+}
+main{
+    display: flex;
+    flex-direction: row;
+}
+#widokGier{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+input{
+    margin-bottom: 10px;
+}
+#podglad{
+    margin: 10px 0px;
+}

@@ -16,7 +16,7 @@
         <option>{{okladka}}</option>
       }
     </select>
-    <img [src]="wybranaOkladka" width="150px" alt="Podglad Okladki">
+    <img id="podglad" [src]="wybranaOkladka" width="150px" alt="Podglad Okladki">
     <button type="button" (click)="dodajGre()">Dodaj grę</button>
     @if (!czyPoprawne) {
       <p id="warning">Uzupełnij poprawnie dane gry</p>
@@ -25,9 +25,11 @@
   </div>
   <div id="panelPrawy">
     <p>Liczba gier w katalogu: {{liczbaGier}}</p>
-    @for (gra of gry; track $index) {
-      <app-karta [gra]="gra"></app-karta>
-    }
+    <div id="widokGier">
+      @for (gra of gry; track $index) {
+        <app-karta [gra]="gra"></app-karta>
+      }
+    </div>
     
   </div>
 </main>>

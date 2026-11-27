@@ -1,7 +1,6 @@
 .card{
-    width: 30%;
     background-color: white;
-    border: 1px #cbd5e1 8px;
+    border: 1px solid #cbd5e1;
     padding: 12px;
     border-radius: 8px;
 }
@@ -11,4 +10,8 @@
 }
 .card * {
     margin: 3;
+}
+
+button{
+    margin-left: 10px;
 }

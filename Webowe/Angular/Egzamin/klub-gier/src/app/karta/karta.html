@@ -1,0 +1,19 @@
+<div class="card">
+<img [src]="gra.okladka" alt="tytuł gry">
+<h3>{{gra.tytul}}</h3>
+<p>Gracze: {{gra.gracze_od}}-{{gra.gracze_do}}</p>
+
+@if (gra.uwagi.length == 0) {
+    <p>Brak uwag</p>
+} @else {
+<ul>
+@for (uwaga of gra.uwagi; track $index) {
+    <li>{{uwaga}}</li>
+}
+</ul>
+}
+
+<p>Liczba uwag: {{gra.uwagi.length}}</p>
+<input type="text" [(ngModel)]="nowaUwaga">
+<button type="button" (click)="dodajUwage()">Dopisz</button>
+</div>
