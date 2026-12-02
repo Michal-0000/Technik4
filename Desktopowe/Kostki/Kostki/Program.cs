@@ -4,7 +4,33 @@
     {
         public static void Main(string[] args)
         {
+            while(true){
+                int liczbaKosci = 0;
+                do
+                {
+                    Console.WriteLine("Podaj liczbę kości (1-10):");
+                    if (!int.TryParse(Console.ReadLine(), out int odpowiedz))
+                    {
+                        Console.WriteLine("Niepoprawna liczba kości.");
+                        continue;
+                    }
+                    if (odpowiedz >= 1 && odpowiedz <= 10)
+                        liczbaKosci = odpowiedz;
+                    else
+                        Console.WriteLine("Niepoprawna liczba kości.");
+                } while(liczbaKosci == 0);
 
+                ZestawKosci zestaw = new ZestawKosci(liczbaKosci);
+                List<int> wyniki = zestaw.rzuc();
+                for(int i = 0; i < wyniki.Count; i++)
+                    Console.WriteLine($"Kość {i + 1}: {wyniki[i]}");
+                Console.WriteLine($"Suma oczek: {zestaw.suma_oczek()}");
+                Console.WriteLine($"Suma punktów: {zestaw.policz_punkty()}");
+
+                Console.WriteLine("Jeszcze raz? (t/n)");
+                if(Console.ReadLine()!.ToLower() != "t")
+                    break;
+            }
         }
     }
 
@@ -12,9 +38,9 @@
     {
         public static readonly int[] poprawneLiczbyScian = { 4, 6, 8, 10, 12, 20 };
 
-        public int liczba_kosci;
-        public int liczba_scian;
-        public List<int> wyniki;
+        public int liczba_kosci { get; private set; }
+        public int liczba_scian { get; private set; }
+        public List<int> wyniki { get; private set; }
 
         public ZestawKosci(int liczba_kosci, int liczba_scian = 6)
         {
@@ -66,8 +92,10 @@
             Dictionary<int, int> liczniki = histogram();
             foreach(var kvp in liczniki)
             {
-
+                if(kvp.Value > 1)
+                    suma += kvp.Key * kvp.Value;
             }
+            return suma;    
         }
     }
 }
