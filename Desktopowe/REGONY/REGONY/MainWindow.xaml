@@ -1,0 +1,25 @@
+﻿<Window x:Class="REGONY.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:REGONY"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <StackPanel Width="250">
+            <Label Content="REGON" HorizontalAlignment="Center"/>
+            <TextBox x:Name="RegonTextBox" Width="200" Height="30" Margin="10" PreviewTextInput="NumberValidation" MaxLength="14"/>
+            <Button Content="Sprawdź REGON" Width="150" Height="30" Margin="10" Click="CheckRegonButton_Click"/>
+            <TextBlock x:Name="txtRegonResult" Width="100" Height="70" Margin="10" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Width="250">
+            <Label Content="NIP" HorizontalAlignment="Center"/>
+            <TextBox x:Name="NipTextBox" Width="200" Height="30" Margin="10" PreviewTextInput="NumberValidation" MaxLength="10"/>
+            <Button Content="Sprawdź NIP" Width="150" Height="30" Margin="10" Click="CheckNipButton_Click" PreviewTextInput="NumberValidation"/>
+            <TextBlock x:Name="txtNipResult" Width="100" Height="70" Margin="10" TextWrapping="Wrap"/>
+        </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
